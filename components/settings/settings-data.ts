@@ -1,0 +1,55 @@
+import { SettingsCardData } from "./types";
+
+export const settingsSections: SettingsCardData[] = [
+  {
+    title: "Organisation",
+    rows: [
+      { label: "Profile", info: "Name, email, timezone, address", href: "/settings/organisation/profile" },
+      { label: "Branding", info: "Logo and colours", href: "/settings/organisation/branding" },
+      { label: "Work locations", info: "4 locations", href: "/settings/organisation/work-locations" },
+      { label: "AI integrations", info: "Incomplete", incomplete: true },
+      { label: "Branches and shifts", info: "4 branches", href: "/settings/organisation/branches" },
+      { label: "Branch admins", info: "4 admins", href: "/settings/organisation/branch-admins" },
+      { label: "Roles", info: "6 roles", href: "/settings/organisation/roles" },
+      { label: "Users", info: "12 users", href: "/settings/organisation/users" },
+    ],
+  },
+  {
+    title: "My Employees",
+    rows: [
+      { label: "Onboarding preferences", info: "3 fields" },
+      { label: "Designations", info: "14 designations" },
+      { label: "Departments", info: "8 departments" },
+    ],
+  },
+  {
+    title: "Payment configs",
+    rows: [
+      { label: "Pay schedule", info: "Monthly, last working day" },
+      { label: "Statutory components", info: "PF, ESI, PT" },
+      { label: "Salary components", info: "14 components" },
+      { label: "Run controls", info: "3 components" },
+      { label: "Claims and declarations", info: "6 types" },
+      { label: "Bank accounts", info: "1 account" },
+      { label: "Bank file templates", info: "3 templates" },
+    ],
+  },
+  {
+    title: "Customisations",
+    rows: [
+      { label: "Email templates", info: "9 templates" },
+      { label: "Sender email preferences", info: "hr@company.in" },
+      { label: "Salary templates", info: "3 templates" },
+      { label: "PDF templates", info: "4 templates" },
+      { label: "Reporting tags", info: "6 tags" },
+    ],
+  },
+  {
+    title: "Subscription",
+    rows: [
+      { label: "Plan and usage", info: "Business, 48 of 100 employees" },
+      { label: "Billing history", info: "Invoices until Oct 2026" },
+    ],
+  },
+];
+
