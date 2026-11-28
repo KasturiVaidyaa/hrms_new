@@ -294,3 +294,23 @@ export const ATTENDANCE_POLICY = [
   "Work from home needs prior approval from your reporting manager.",
   "Comp off can be claimed for work on weekends or company holidays within 30 days.",
 ];
+
+// ───────────────────────── Payslips ─────────────────────────
+
+export interface PayslipSummary {
+  id: string;
+  month: string;
+  generatedOn: string;
+  gross: number;
+  deductions: number;
+}
+
+/** Most recent first. Stand-in for the payslips API. */
+export const PAYSLIPS: PayslipSummary[] = [
+  { id: "ps-2026-09", month: "September 2026", generatedOn: "2026-10-01", gross: LAST_SALARY.gross, deductions: LAST_SALARY.deductions },
+  { id: "ps-2026-08", month: "August 2026", generatedOn: "2026-09-01", gross: 124500, deductions: 19650 },
+  { id: "ps-2026-07", month: "July 2026", generatedOn: "2026-08-01", gross: 124500, deductions: 19400 },
+  { id: "ps-2026-06", month: "June 2026", generatedOn: "2026-07-01", gross: 122000, deductions: 18900 },
+  { id: "ps-2026-05", month: "May 2026", generatedOn: "2026-06-01", gross: 122000, deductions: 18900 },
+  { id: "ps-2026-04", month: "April 2026", generatedOn: "2026-05-01", gross: 122000, deductions: 20350 },
+];

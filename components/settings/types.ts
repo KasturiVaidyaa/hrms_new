@@ -5,6 +5,8 @@ export interface SettingRow {
   incomplete?: boolean;
   /** Destination page. Rows without one render as "Coming soon" placeholders. */
   href?: string;
+  /** The page exists but is a placeholder. Shows a "Coming soon" tag instead of the chevron. */
+  comingSoon?: boolean;
 }
 
 export interface SettingsCardData {

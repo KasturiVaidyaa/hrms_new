@@ -35,7 +35,7 @@ export interface TopBarProps {
 }
 
 // TODO: replace with the signed-in user once auth exists.
-const defaultUser: TopBarUser = { name: "Emma Doe", role: "HR", initials: "ED" };
+const defaultUser: TopBarUser = { name: "Emma Doe", role: "HR", initials: "ED", href: "/profile" };
 
 function IconPopover({
   label,

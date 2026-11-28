@@ -1,6 +1,6 @@
 import { SettingsCardData } from "./types";
 
-export const settingsSections: SettingsCardData[] = [
+const rawSections: SettingsCardData[] = [
   {
     title: "Organisation",
     rows: [
@@ -53,3 +53,24 @@ export const settingsSections: SettingsCardData[] = [
   },
 ];
 
+
+/** "Pay schedule" -> "pay-schedule" */
+export function settingSlug(label: string): string {
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+/**
+ * Every row links somewhere. Rows without a built page point at /settings/<slug>,
+ * a "Coming soon" placeholder, so no click ever 404s.
+ */
+export const settingsSections: SettingsCardData[] = rawSections.map((section) => ({
+  ...section,
+  rows: section.rows.map((row) =>
+    row.href ? row : { ...row, href: `/settings/${settingSlug(row.label)}`, comingSoon: true }
+  ),
+}));
+
+/** Rows that are placeholders, for the /settings/[slug] page. */
+export const comingSoonRows = settingsSections.flatMap((s) =>
+  s.rows.filter((r) => r.comingSoon).map((r) => ({ ...r, section: s.title, slug: settingSlug(r.label) }))
+);

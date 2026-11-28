@@ -5,9 +5,7 @@ import Link from "next/link";
 import Toast from "@/components/organisation/toast";
 import DataTable, { type Column } from "@/components/payroll/data-table";
 import PayrollStatusBadge from "@/components/payroll/payroll-status-badge";
-import PayslipModal from "@/components/payroll/payslip-modal";
 import StatCard from "@/components/payroll/stat-card";
-import { buildPayslip, type PayslipData } from "@/components/payroll/payroll.reports";
 import { CalendarIcon, CheckCircleIcon, FileIcon, UsersIcon } from "@/components/payroll/payroll-icons";
 import { useToast } from "@/components/payroll/use-toast";
 import EmployeeShell from "./employee-shell";
@@ -37,7 +35,6 @@ export default function DashboardContent() {
   const now = useNow();
   const { toast, show, close } = useToast();
   const [policyOpen, setPolicyOpen] = useState(false);
-  const [payslip, setPayslip] = useState<PayslipData | null>(null);
 
   const firstName = profile.fullName.split(" ")[0];
   const worked = workedMinutes(now);
@@ -175,25 +172,10 @@ export default function DashboardContent() {
             <StatCard
               label="Last Salary"
               value={
-                <button
-                  type="button"
-                  onClick={() =>
-                    setPayslip(
-                      buildPayslip({
-                        employeeName: profile.fullName,
-                        employeeId: profile.id,
-                        department: profile.department,
-                        period: LAST_SALARY.month,
-                        gross: LAST_SALARY.gross,
-                        totalDeductions: LAST_SALARY.deductions,
-                      })
-                    )
-                  }
-                  className="inline-flex items-center gap-1.5 text-base text-brand-700 hover:text-brand-800"
-                >
+                <Link href="/employee/payroll" className="inline-flex items-center gap-1.5 text-base text-brand-700 hover:text-brand-800">
                   View Payslip
                   <ExternalLinkIcon size={14} />
-                </button>
+                </Link>
               }
               icon={<UsersIcon size={18} />}
               iconTone="purple"
@@ -258,7 +240,6 @@ export default function DashboardContent() {
       </div>
 
       <PolicyModal kind={policyOpen ? "leave" : null} onClose={() => setPolicyOpen(false)} />
-      <PayslipModal payslip={payslip} onClose={() => setPayslip(null)} />
       <Toast message={toast.message} type={toast.type} visible={toast.visible} onClose={close} />
     </EmployeeShell>
   );

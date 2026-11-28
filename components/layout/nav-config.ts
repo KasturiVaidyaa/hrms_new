@@ -19,7 +19,7 @@ export interface NavItem {
 }
 
 export const ADMIN_NAV: NavItem[] = [
-  { label: "Dashboard", icon: DashboardIcon, href: "/" },
+  { label: "Dashboard", icon: DashboardIcon, href: "/dashboard" },
   { label: "Employees", icon: EmployeesIcon, href: "/employees" },
   { label: "Attendance", icon: AttendanceIcon, href: "/attendance" },
   { label: "Leave", icon: LeaveIcon, href: "/leave" },

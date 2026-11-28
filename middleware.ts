@@ -1,24 +1,44 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ROLE_COOKIE, parseRole } from "@/lib/role";
 
+/** Employee pages that exist. Anything else under /employee falls back to the dashboard. */
+const EMPLOYEE_ROUTES = [
+  "/employee/dashboard",
+  "/employee/attendance",
+  "/employee/team",
+  "/employee/leave",
+  "/employee/requests",
+  "/employee/payroll",
+  "/employee/documents",
+  "/employee/announcements",
+  "/employee/profile",
+];
+
 /**
  * Role-based routing (mock): employees only see /employee/*, admins never do.
  * Missing cookie = admin, so the existing admin app behaves exactly as before.
+ * Redirects live here (not in pages) so they are real 307s even with the global loading bar.
  */
 export function middleware(request: NextRequest) {
   const role = parseRole(request.cookies.get(ROLE_COOKIE)?.value);
-  const { pathname } = request.nextUrl;
+  const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
   const inEmployeeArea = pathname === "/employee" || pathname.startsWith("/employee/");
+  const redirect = (to: string) => NextResponse.redirect(new URL(to, request.url));
 
-  if (role === "employee" && !inEmployeeArea) {
-    return NextResponse.redirect(new URL("/employee/dashboard", request.url));
+  if (role === "employee") {
+    if (!inEmployeeArea) return redirect("/employee/dashboard");
+    if (!EMPLOYEE_ROUTES.includes(pathname)) return redirect("/employee/dashboard");
+    return NextResponse.next();
   }
-  if (role === "admin" && inEmployeeArea) {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
+
+  // admin
+  if (inEmployeeArea) return redirect("/");
+  if (pathname === "/") return redirect("/settings");
+  if (pathname === "/settings/organisation") return redirect("/settings/organisation/profile");
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/", "/settings/:path*", "/payroll/:path*", "/employee/:path*"],
+  // Every page route; skips Next internals and static files (anything with a file extension).
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };

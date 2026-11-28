@@ -1,9 +1,11 @@
 import React from "react";
-import ComingSoon from "@/components/employee/coming-soon";
+import PayrollContent from "@/components/employee/payroll-content";
 
-export const metadata = { title: "Payroll — HRMS" };
+export const metadata = {
+  title: "Payroll — Employee — HRMS",
+  description: "View and download your payslips.",
+};
 
-// TODO: reuse the Payroll module's "My Payroll" view once it exists (it is a placeholder today).
 export default function EmployeePayrollPage() {
-  return <ComingSoon activePath="/employee/payroll" title="Payroll" message="Your payslips and salary details will appear here." />;
+  return <PayrollContent />;
 }

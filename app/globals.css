@@ -31,6 +31,16 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Used by app/loading.tsx */
+@keyframes loadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
 /* Used by the toast (animate-[fadeIn_...]) */
 @keyframes fadeIn {
   from {
