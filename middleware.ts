@@ -25,6 +25,9 @@ export function middleware(request: NextRequest) {
   const inEmployeeArea = pathname === "/employee" || pathname.startsWith("/employee/");
   const redirect = (to: string) => NextResponse.redirect(new URL(to, request.url));
 
+  // The role-switch prompt must be reachable from either view.
+  if (pathname === "/switch-role") return NextResponse.next();
+
   if (role === "employee") {
     if (!inEmployeeArea) return redirect("/employee/dashboard");
     if (!EMPLOYEE_ROUTES.includes(pathname)) return redirect("/employee/dashboard");
@@ -32,7 +35,11 @@ export function middleware(request: NextRequest) {
   }
 
   // admin
-  if (inEmployeeArea) return redirect("/");
+  // Admin opened an employee URL: explain and offer a one-click switch instead of a silent bounce.
+  if (inEmployeeArea) {
+    const next = encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search);
+    return redirect(`/switch-role?to=employee&next=${next}`);
+  }
   if (pathname === "/") return redirect("/settings");
   if (pathname === "/settings/organisation") return redirect("/settings/organisation/profile");
   return NextResponse.next();

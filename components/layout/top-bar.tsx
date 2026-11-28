@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SearchIcon, BellIcon, SettingsIcon, HelpIcon } from "../icons";
+import RoleToggle from "./role-toggle";
+import type { Role } from "@/lib/role";
 
 export interface TopBarUser {
   name: string;
@@ -32,6 +34,8 @@ export interface TopBarProps {
   notifications?: TopBarNotification[];
   /** When given, the help button opens a popover with this text. */
   helpText?: string;
+  /** Current view; shows the mock Admin | Employee toggle for local testing. */
+  role?: Role;
 }
 
 // TODO: replace with the signed-in user once auth exists.
@@ -90,6 +94,7 @@ export default function TopBar({
   settingsHref = "/settings",
   notifications,
   helpText,
+  role,
 }: TopBarProps) {
   const userBlock = (
     <>
@@ -125,6 +130,7 @@ export default function TopBar({
       )}
 
       <div className="flex items-center gap-1 shrink-0">
+        {role && <RoleToggle role={role} />}
         {notifications ? (
           <IconPopover label="Notifications" icon={<BellIcon size={18} />}>
             <p className="text-xs font-semibold text-gray-800 mb-2">Notifications</p>

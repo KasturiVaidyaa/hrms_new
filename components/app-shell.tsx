@@ -46,7 +46,7 @@ export default function AppShell({ activePath, children, variant = "admin", topB
         </div>
 
         {/* Desktop top bar */}
-        <TopBar {...topBar} />
+        <TopBar role={variant} {...topBar} />
 
         {/* Page content */}
         <main className="flex-1 overflow-y-auto">
