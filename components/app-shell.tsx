@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Sidebar from "./sidebar";
 import { MenuIcon } from "./icons";
+import TopBar from "./layout/top-bar";
 
 interface AppShellProps {
   activePath: string;
@@ -38,6 +39,9 @@ export default function AppShell({ activePath, children }: AppShellProps) {
             <span className="text-sm font-semibold text-gray-800">HRMS</span>
           </div>
         </div>
+
+        {/* Desktop top bar */}
+        <TopBar />
 
         {/* Page content */}
         <main className="flex-1 overflow-y-auto">

@@ -12,6 +12,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Brand violet taken from the Payroll Figma designs (estimated from low-res images). */
+@theme {
+  --color-brand-50: #f5f1ff;
+  --color-brand-100: #ebe3ff;
+  --color-brand-200: #d8c9ff;
+  --color-brand-300: #bba2ff;
+  --color-brand-400: #9b73f5;
+  --color-brand-500: #7a47e8;
+  --color-brand-600: #5b25d6;
+  --color-brand-700: #4a1cb3;
+  --color-brand-800: #3a158c;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
