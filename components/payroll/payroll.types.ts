@@ -7,7 +7,16 @@ export type PayrollStatus =
   | "missing-bank"
   | "calculated"
   | "scheduled"
-  | "initiated";
+  | "initiated"
+  // Employee portal statuses
+  | "present"
+  | "absent"
+  | "holiday"
+  | "leave"
+  | "approved"
+  | "rejected"
+  | "submitted"
+  | "viewed";
 
 export interface BankAccount {
   bankName: string;

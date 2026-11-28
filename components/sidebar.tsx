@@ -2,46 +2,31 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  DashboardIcon,
-  EmployeesIcon,
-  AttendanceIcon,
-  LeaveIcon,
-  RequestsIcon,
-  PayrollIcon,
-  DocumentsIcon,
-  AnnouncementIcon,
-  ActivityLogsIcon,
-  SettingsIcon,
-  CloseIcon,
-} from "./icons";
+import { CloseIcon } from "./icons";
+import { ADMIN_NAV, EMPLOYEE_NAV, type NavItem } from "./layout/nav-config";
+import RoleSwitch from "./layout/role-switch";
 
-export interface NavItem {
-  label: string;
-  icon: React.ComponentType<{ className?: string; size?: number }>;
-  href: string;
-}
+export type { NavItem };
 
-const navItems: NavItem[] = [
-  { label: "Dashboard", icon: DashboardIcon, href: "/" },
-  { label: "Employees", icon: EmployeesIcon, href: "/employees" },
-  { label: "Attendance", icon: AttendanceIcon, href: "/attendance" },
-  { label: "Leave", icon: LeaveIcon, href: "/leave" },
-  { label: "Requests", icon: RequestsIcon, href: "/requests" },
-  { label: "Payroll", icon: PayrollIcon, href: "/payroll" },
-  { label: "Documents", icon: DocumentsIcon, href: "/documents" },
-  { label: "Announcement", icon: AnnouncementIcon, href: "/announcement" },
-  { label: "Activity logs", icon: ActivityLogsIcon, href: "/activity-logs" },
-  { label: "Settings", icon: SettingsIcon, href: "/settings" },
-];
+export type SidebarVariant = "admin" | "employee";
 
 interface SidebarProps {
   activePath: string;
   mobileOpen: boolean;
   onMobileClose: () => void;
+  variant?: SidebarVariant;
 }
 
-export default function Sidebar({ activePath, mobileOpen, onMobileClose }: SidebarProps) {
+// TODO: replace with the signed-in user once auth exists.
+const footerUsers = {
+  admin: { initial: "A", name: "Admin", email: "admin@company.in", tone: "bg-indigo-100 text-indigo-700" },
+  employee: { initial: "JD", name: "John Doe", email: "john.doe@company.in", tone: "bg-brand-100 text-brand-700" },
+};
+
+export default function Sidebar({ activePath, mobileOpen, onMobileClose, variant = "admin" }: SidebarProps) {
+  const navItems = variant === "employee" ? EMPLOYEE_NAV : ADMIN_NAV;
+  const user = footerUsers[variant];
+
   return (
     <>
       {/* Mobile overlay */}
@@ -79,7 +64,7 @@ export default function Sidebar({ activePath, mobileOpen, onMobileClose }: Sideb
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 py-3 px-3 overflow-y-auto">
+        <nav className="flex-1 py-3 px-3 overflow-y-auto" aria-label="Main navigation">
           <ul className="space-y-0.5">
             {navItems.map((item) => {
               const isActive = activePath === item.href;
@@ -88,6 +73,7 @@ export default function Sidebar({ activePath, mobileOpen, onMobileClose }: Sideb
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    aria-current={isActive ? "page" : undefined}
                     className={`
                       flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium
                       transition-colors duration-150
@@ -113,17 +99,17 @@ export default function Sidebar({ activePath, mobileOpen, onMobileClose }: Sideb
         {/* Footer / user area */}
         <div className="border-t border-gray-100 px-4 py-3 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center">
-              <span className="text-xs font-semibold text-indigo-700">A</span>
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center ${user.tone}`}>
+              <span className="text-xs font-semibold">{user.initial}</span>
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-gray-800 truncate">Admin</p>
-              <p className="text-[11px] text-gray-400 truncate">admin@company.in</p>
+              <p className="text-xs font-medium text-gray-800 truncate">{user.name}</p>
+              <p className="text-[11px] text-gray-400 truncate">{user.email}</p>
             </div>
           </div>
+          <RoleSwitch target={variant === "employee" ? "admin" : "employee"} />
         </div>
       </aside>
     </>
   );
 }
-

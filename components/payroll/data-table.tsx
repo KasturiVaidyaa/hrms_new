@@ -30,6 +30,8 @@ interface DataTableProps<T> {
   /** Change this value to jump back to page 1 (e.g. when filters change). */
   resetKey?: string | number;
   minWidth?: number;
+  /** Hide the "Showing x of y" caption and pagination (compact lists). */
+  hideFooter?: boolean;
   /** Tighter cell padding for wide tables. */
   compact?: boolean;
 }
@@ -61,6 +63,7 @@ export default function DataTable<T>({
   summaryExtra,
   resetKey,
   minWidth = 760,
+  hideFooter = false,
   compact = false,
 }: DataTableProps<T>) {
   const [page, setPage] = useState(1);
@@ -157,6 +160,7 @@ export default function DataTable<T>({
         </table>
       </div>
 
+      {!hideFooter && (
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-t border-gray-100">
         <p className="text-xs text-gray-500">
           {rows.length === 0
@@ -204,6 +208,7 @@ export default function DataTable<T>({
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

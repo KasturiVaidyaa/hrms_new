@@ -29,8 +29,9 @@ interface StatCardProps {
    * default – icon tile + label + big value (dashboard)
    * plain   – small uppercase label + value (wizard summary cards)
    * brand   – filled purple card
+   * inline  – round icon beside label + value (employee Leave page)
    */
-  variant?: "default" | "plain" | "brand";
+  variant?: "default" | "plain" | "brand" | "inline";
   valueClassName?: string;
   className?: string;
 }
@@ -61,6 +62,24 @@ export default function StatCard({
         <p className="text-[11px] font-medium uppercase tracking-wider text-white/75">{label}</p>
         <p className={`text-xl font-bold mt-1 ${valueClassName}`}>{value}</p>
         {subtext && <p className="text-xs text-white/75 mt-1">{subtext}</p>}
+      </div>
+    );
+  }
+
+  if (variant === "inline") {
+    return (
+      <div className={`rounded-xl bg-white border border-gray-100 shadow-[0_1px_2px_rgba(16,24,40,0.04)] px-5 py-4 flex items-center gap-4 ${className}`}>
+        {icon && (
+          <div className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${iconTones[iconTone]}`}>{icon}</div>
+        )}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10px] font-medium uppercase tracking-wider text-gray-500">{label}</p>
+            {badge && <PillBadge text={badge.text} tone={badge.tone} />}
+          </div>
+          <p className={`text-2xl font-bold text-gray-900 mt-0.5 ${valueClassName}`}>{value}</p>
+          {subtext && <p className="text-xs text-gray-500 mt-0.5">{subtext}</p>}
+        </div>
       </div>
     );
   }

@@ -1,22 +1,27 @@
 "use client";
 
 import React, { useState } from "react";
-import Sidebar from "./sidebar";
+import Sidebar, { type SidebarVariant } from "./sidebar";
 import { MenuIcon } from "./icons";
-import TopBar from "./layout/top-bar";
+import TopBar, { type TopBarProps } from "./layout/top-bar";
 
 interface AppShellProps {
   activePath: string;
   children: React.ReactNode;
+  /** Which sidebar to show. Defaults to the admin sidebar. */
+  variant?: SidebarVariant;
+  /** Optional top bar customisation (page title / search / user). */
+  topBar?: TopBarProps;
 }
 
-export default function AppShell({ activePath, children }: AppShellProps) {
+export default function AppShell({ activePath, children, variant = "admin", topBar }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <div className="flex h-screen bg-gray-50/80">
       <Sidebar
         activePath={activePath}
+        variant={variant}
         mobileOpen={mobileOpen}
         onMobileClose={() => setMobileOpen(false)}
       />
@@ -41,7 +46,7 @@ export default function AppShell({ activePath, children }: AppShellProps) {
         </div>
 
         {/* Desktop top bar */}
-        <TopBar />
+        <TopBar {...topBar} />
 
         {/* Page content */}
         <main className="flex-1 overflow-y-auto">
@@ -51,4 +56,3 @@ export default function AppShell({ activePath, children }: AppShellProps) {
     </div>
   );
 }
-

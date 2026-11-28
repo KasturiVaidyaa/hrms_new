@@ -16,6 +16,14 @@ const styles: Record<PayrollStatus, { badge: string; dot: string; label: string 
   calculated: { badge: "bg-brand-50 text-brand-700 border border-brand-100", dot: "bg-brand-500", label: "Calculated" },
   scheduled: { badge: "bg-sky-50 text-sky-700", dot: "bg-sky-500", label: "Scheduled" },
   initiated: { badge: "bg-sky-50 text-sky-700", dot: "bg-sky-500", label: "Initiated" },
+  present: { badge: "bg-green-50 text-green-700", dot: "bg-green-500", label: "Present" },
+  absent: { badge: "bg-orange-50 text-orange-700", dot: "bg-orange-500", label: "Absent" },
+  holiday: { badge: "bg-sky-50 text-sky-700", dot: "bg-sky-500", label: "Holiday" },
+  leave: { badge: "bg-yellow-50 text-yellow-700", dot: "bg-yellow-500", label: "Leave" },
+  approved: { badge: "bg-green-50 text-green-700", dot: "bg-green-500", label: "Approved" },
+  rejected: { badge: "bg-red-50 text-red-600", dot: "bg-red-500", label: "Rejected" },
+  submitted: { badge: "bg-gray-100 text-gray-600", dot: "bg-gray-400", label: "Submitted" },
+  viewed: { badge: "bg-amber-50 text-amber-700", dot: "bg-amber-500", label: "Viewed" },
 };
 
 export default function PayrollStatusBadge({ status, label }: PayrollStatusBadgeProps) {
