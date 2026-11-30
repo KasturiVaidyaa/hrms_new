@@ -6,6 +6,10 @@
 import { BRANCHES } from "@/components/payroll/payroll.mock";
 import type {
   BankFileTemplate,
+  LoanType,
+  SalaryTemplate,
+  TaxDetails,
+  WageAdvanceRules,
   BranchRegistration,
   ClaimCategory,
   DeclarationSection,
@@ -185,3 +189,46 @@ export const INITIAL_BANK_TEMPLATES: BankFileTemplate[] = [
   { id: "bt-2", name: "ICICI CMS", bank: "ICICI Bank", format: "XLSX", columns: 14, isDefault: false },
   { id: "bt-3", name: "SBI Bulk", bank: "State Bank of India", format: "TXT", columns: 10, isDefault: false },
 ];
+
+// ───────────────────────── Tax details ─────────────────────────
+
+export const DEDUCTOR_TYPES = ["Company", "Government", "Individual", "Firm"];
+
+export const INITIAL_TAX_DETAILS: TaxDetails = {
+  pan: "ABCDE1234F",
+  tan: "MUMA12345B",
+  tanCircle: "12(3)(1)",
+  deductorType: "Company",
+  personName: "Priya Nair",
+  personDesignation: "Head of Finance",
+  fatherName: "Ramanathan Nair",
+  defaultRegime: "new",
+  employeesCanChoose: true,
+};
+
+// ───────────────────────── Salary templates ─────────────────────────
+
+/** componentIds reference INITIAL_SALARY_COMPONENTS (sc-1 Basic, sc-2 HRA, sc-3 Special…). */
+export const INITIAL_SALARY_TEMPLATES: SalaryTemplate[] = [
+  { id: "st-1", name: "Standard staff", annualCtc: 600000, componentIds: ["sc-1", "sc-2", "sc-3", "sc-6"], employeesUsing: 22 },
+  { id: "st-2", name: "Senior staff", annualCtc: 1200000, componentIds: ["sc-1", "sc-2", "sc-3", "sc-4", "sc-6"], employeesUsing: 9 },
+  { id: "st-3", name: "Operations", annualCtc: 360000, componentIds: ["sc-1", "sc-2", "sc-6"], employeesUsing: 15 },
+  { id: "st-4", name: "Management", annualCtc: 2400000, componentIds: ["sc-1", "sc-2", "sc-3", "sc-5", "sc-6", "sc-9"], employeesUsing: 2 },
+];
+
+// ───────────────────────── Loans and advances ─────────────────────────
+
+export const INITIAL_LOAN_TYPES: LoanType[] = [
+  { id: "ln-1", name: "Personal loan", maxAmount: 300000, maxInstallments: 24, interest: "flat", interestRate: 8, minServiceMonths: 12 },
+  { id: "ln-2", name: "Festival loan", maxAmount: 50000, maxInstallments: 10, interest: "none", interestRate: 0, minServiceMonths: 6 },
+];
+
+export const RECOVERY_OPTIONS = ["Next run", "After 1 month", "After 2 months"];
+
+export const INITIAL_WAGE_ADVANCE_RULES: WageAdvanceRules = {
+  maxAdvancePct: 50,
+  activeAdvancesPerEmployee: 1,
+  recoveryStarts: "Next run",
+  minNetPayPct: 50,
+  allowDuringNotice: false,
+};

@@ -110,3 +110,51 @@ export interface BankFileTemplate {
   columns: number;
   isDefault: boolean;
 }
+
+// ── Tax details ──
+export type DeductorType = "Company" | "Government" | "Individual" | "Firm";
+
+export interface TaxDetails {
+  pan: string;
+  tan: string;
+  tanCircle: string;
+  deductorType: DeductorType;
+  personName: string;
+  personDesignation: string;
+  fatherName: string;
+  defaultRegime: "new" | "old";
+  employeesCanChoose: boolean;
+}
+
+// ── Salary templates ──
+export interface SalaryTemplate {
+  id: string;
+  name: string;
+  /** Annual CTC in ₹. */
+  annualCtc: number;
+  /** Ids of the salary components in this template. */
+  componentIds: string[];
+  employeesUsing: number;
+}
+
+// ── Loans and advances ──
+export interface LoanType {
+  id: string;
+  name: string;
+  maxAmount: number;
+  maxInstallments: number;
+  interest: "none" | "flat";
+  /** Flat interest rate in %, used when interest === "flat". */
+  interestRate: number;
+  minServiceMonths: number;
+}
+
+export interface WageAdvanceRules {
+  /** % of salary earned so far. */
+  maxAdvancePct: number;
+  activeAdvancesPerEmployee: number;
+  recoveryStarts: string;
+  /** Deductions can't take net pay below this % of gross. */
+  minNetPayPct: number;
+  allowDuringNotice: boolean;
+}

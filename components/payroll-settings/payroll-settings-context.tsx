@@ -6,6 +6,10 @@ import {
   INITIAL_CLAIM_CATEGORIES,
   INITIAL_DECLARATION_SECTIONS,
   INITIAL_DECLARATION_WINDOW,
+  INITIAL_LOAN_TYPES,
+  INITIAL_SALARY_TEMPLATES,
+  INITIAL_TAX_DETAILS,
+  INITIAL_WAGE_ADVANCE_RULES,
   INITIAL_PAY_SCHEDULE,
   INITIAL_REGISTRATIONS,
   INITIAL_RUN_CONTROLS,
@@ -18,7 +22,11 @@ import type {
   ClaimCategory,
   DeclarationSection,
   DeclarationWindow,
+  LoanType,
   PaySchedule,
+  SalaryTemplate,
+  TaxDetails,
+  WageAdvanceRules,
   RunControls,
   SalaryComponent,
   StatutoryComponent,
@@ -45,6 +53,14 @@ interface PayrollSettingsValue {
   setDeclarationSections: Setter<DeclarationSection[]>;
   bankTemplates: BankFileTemplate[];
   setBankTemplates: Setter<BankFileTemplate[]>;
+  taxDetails: TaxDetails;
+  setTaxDetails: Setter<TaxDetails>;
+  salaryTemplates: SalaryTemplate[];
+  setSalaryTemplates: Setter<SalaryTemplate[]>;
+  loanTypes: LoanType[];
+  setLoanTypes: Setter<LoanType[]>;
+  wageAdvanceRules: WageAdvanceRules;
+  setWageAdvanceRules: Setter<WageAdvanceRules>;
 }
 
 const PayrollSettingsContext = createContext<PayrollSettingsValue | null>(null);
@@ -63,6 +79,10 @@ export function PayrollSettingsProvider({ children }: { children: React.ReactNod
   const [declarationWindow, setDeclarationWindow] = useState(INITIAL_DECLARATION_WINDOW);
   const [declarationSections, setDeclarationSections] = useState(INITIAL_DECLARATION_SECTIONS);
   const [bankTemplates, setBankTemplates] = useState(INITIAL_BANK_TEMPLATES);
+  const [taxDetails, setTaxDetails] = useState(INITIAL_TAX_DETAILS);
+  const [salaryTemplates, setSalaryTemplates] = useState(INITIAL_SALARY_TEMPLATES);
+  const [loanTypes, setLoanTypes] = useState(INITIAL_LOAN_TYPES);
+  const [wageAdvanceRules, setWageAdvanceRules] = useState(INITIAL_WAGE_ADVANCE_RULES);
 
   const value = useMemo(
     () => ({
@@ -75,8 +95,12 @@ export function PayrollSettingsProvider({ children }: { children: React.ReactNod
       declarationWindow, setDeclarationWindow,
       declarationSections, setDeclarationSections,
       bankTemplates, setBankTemplates,
+      taxDetails, setTaxDetails,
+      salaryTemplates, setSalaryTemplates,
+      loanTypes, setLoanTypes,
+      wageAdvanceRules, setWageAdvanceRules,
     }),
-    [paySchedule, statutory, registrations, salaryComponents, runControls, claimCategories, declarationWindow, declarationSections, bankTemplates]
+    [paySchedule, statutory, registrations, salaryComponents, runControls, claimCategories, declarationWindow, declarationSections, bankTemplates, taxDetails, salaryTemplates, loanTypes, wageAdvanceRules]
   );
 
   return <PayrollSettingsContext.Provider value={value}>{children}</PayrollSettingsContext.Provider>;

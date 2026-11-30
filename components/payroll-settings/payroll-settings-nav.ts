@@ -16,7 +16,7 @@ export const PAYROLL_SETTINGS_NAV: PayrollSettingsNavGroup[] = [
   {
     title: "Tax and statutory",
     items: [
-      { label: "Tax details", slug: "tax-details", built: false },
+      { label: "Tax details", slug: "tax-details", built: true },
       { label: "Statutory components", slug: "statutory-components", built: true },
     ],
   },
@@ -25,7 +25,7 @@ export const PAYROLL_SETTINGS_NAV: PayrollSettingsNavGroup[] = [
     items: [
       { label: "Pay schedule", slug: "pay-schedule", built: true },
       { label: "Salary components", slug: "salary-components", built: true },
-      { label: "Salary templates", slug: "salary-templates", built: false },
+      { label: "Salary templates", slug: "salary-templates", built: true },
       { label: "Reporting tags", slug: "reporting-tags", built: false },
     ],
   },
@@ -34,7 +34,7 @@ export const PAYROLL_SETTINGS_NAV: PayrollSettingsNavGroup[] = [
     items: [
       { label: "Run controls", slug: "run-controls", built: true },
       { label: "Claims and declarations", slug: "claims-and-declarations", built: true },
-      { label: "Loans and advances", slug: "loans-and-advances", built: false },
+      { label: "Loans and advances", slug: "loans-and-advances", built: true },
     ],
   },
   {
