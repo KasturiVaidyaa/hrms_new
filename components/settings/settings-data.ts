@@ -25,13 +25,13 @@ const rawSections: SettingsCardData[] = [
   {
     title: "Payment configs",
     rows: [
-      { label: "Pay schedule", info: "Monthly, last working day" },
-      { label: "Statutory components", info: "PF, ESI, PT" },
-      { label: "Salary components", info: "14 components" },
-      { label: "Run controls", info: "3 components" },
-      { label: "Claims and declarations", info: "6 types" },
+      { label: "Pay schedule", info: "Monthly, last working day", href: "/settings/payroll/pay-schedule" },
+      { label: "Statutory components", info: "PF, ESI, PT", href: "/settings/payroll/statutory-components" },
+      { label: "Salary components", info: "14 components", href: "/settings/payroll/salary-components" },
+      { label: "Run controls", info: "3 components", href: "/settings/payroll/run-controls" },
+      { label: "Claims and declarations", info: "6 types", href: "/settings/payroll/claims-and-declarations" },
       { label: "Bank accounts", info: "1 account" },
-      { label: "Bank file templates", info: "3 templates" },
+      { label: "Bank file templates", info: "3 templates", href: "/settings/payroll/bank-file-templates" },
     ],
   },
   {

@@ -11,9 +11,11 @@ interface ActionMenuItem {
 
 interface ActionMenuProps {
   items: ActionMenuItem[];
+  /** Dot orientation for the trigger. Defaults to vertical. */
+  horizontal?: boolean;
 }
 
-export default function ActionMenu({ items }: ActionMenuProps) {
+export default function ActionMenu({ items, horizontal = false }: ActionMenuProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -35,7 +37,7 @@ export default function ActionMenu({ items }: ActionMenuProps) {
         className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
         aria-label="Actions"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className={horizontal ? "rotate-90" : undefined}>
           <circle cx="12" cy="5" r="2" />
           <circle cx="12" cy="12" r="2" />
           <circle cx="12" cy="19" r="2" />

@@ -14,6 +14,16 @@ const EMPLOYEE_ROUTES = [
   "/employee/profile",
 ];
 
+/** Payroll settings pages that used to be /settings/<slug> placeholders. */
+const LEGACY_PAYROLL_SETTINGS = [
+  "pay-schedule",
+  "statutory-components",
+  "salary-components",
+  "run-controls",
+  "claims-and-declarations",
+  "bank-file-templates",
+];
+
 /**
  * Role-based routing (mock): employees only see /employee/*, admins never do.
  * Missing cookie = admin, so the existing admin app behaves exactly as before.
@@ -42,6 +52,10 @@ export function middleware(request: NextRequest) {
   }
   if (pathname === "/") return redirect("/settings");
   if (pathname === "/settings/organisation") return redirect("/settings/organisation/profile");
+  if (pathname === "/settings/payroll") return redirect("/settings/payroll/pay-schedule");
+  // Earlier placeholder URLs for rows that now have real pages.
+  const moved = LEGACY_PAYROLL_SETTINGS.find((slug) => pathname === `/settings/${slug}`);
+  if (moved) return redirect(`/settings/payroll/${moved}`);
   return NextResponse.next();
 }
 

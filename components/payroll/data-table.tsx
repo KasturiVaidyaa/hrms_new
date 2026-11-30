@@ -32,6 +32,8 @@ interface DataTableProps<T> {
   minWidth?: number;
   /** Hide the "Showing x of y" caption and pagination (compact lists). */
   hideFooter?: boolean;
+  /** Sentence-case, regular-weight column headers instead of small uppercase ones. */
+  plainHeaders?: boolean;
   /** Tighter cell padding for wide tables. */
   compact?: boolean;
 }
@@ -64,6 +66,7 @@ export default function DataTable<T>({
   resetKey,
   minWidth = 760,
   hideFooter = false,
+  plainHeaders = false,
   compact = false,
 }: DataTableProps<T>) {
   const [page, setPage] = useState(1);
@@ -113,7 +116,7 @@ export default function DataTable<T>({
               {columns.map((c) => (
                 <th
                   key={c.key}
-                  className={`${compact ? "px-2 leading-tight" : "px-3 whitespace-nowrap"} py-3 text-[10px] font-semibold text-gray-500 uppercase tracking-wider ${c.headerClassName ?? ""}`}
+                  className={`${compact ? "px-2 leading-tight" : "px-3 whitespace-nowrap"} py-3 ${plainHeaders ? "text-xs font-normal text-gray-500" : "text-[10px] font-semibold text-gray-500 uppercase tracking-wider"} ${c.headerClassName ?? ""}`}
                 >
                   {c.header}
                 </th>

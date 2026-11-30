@@ -147,19 +147,21 @@ interface DateFieldProps {
   optional?: boolean;
   placeholder?: string;
   className?: string;
+  /** How the date is displayed. Defaults to DD/MM/YYYY. */
+  format?: (iso: string) => string;
 }
 
 /**
  * Shows the date as DD/MM/YYYY. A native date input sits invisibly on top so
  * the browser's date picker still opens.
  */
-export function DateField({ label, value, onChange, min, max, error, optional, placeholder = "DD/MM/YYYY", className }: DateFieldProps) {
+export function DateField({ label, value, onChange, min, max, error, optional, placeholder = "DD/MM/YYYY", className, format = formatDDMMYYYY }: DateFieldProps) {
   return (
     <Field label={label} error={error} optional={optional} className={className}>
       <div
         className={`relative flex items-center justify-between px-3 py-2.5 text-[13px] bg-white border rounded-lg focus-within:ring-2 focus-within:ring-brand-500/20 focus-within:border-brand-400 ${borderFor(error)}`}
       >
-        <span className={value ? "text-gray-800" : "text-gray-400"}>{value ? formatDDMMYYYY(value) : placeholder}</span>
+        <span className={value ? "text-gray-800" : "text-gray-400"}>{value ? format(value) : placeholder}</span>
         <CalendarIcon size={14} className="text-gray-400" />
         <input
           type="date"
